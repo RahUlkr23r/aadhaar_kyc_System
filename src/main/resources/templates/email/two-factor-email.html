@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2FA Code - Aadhaar KYC</title>
+    <style>
+        /* Same base styles */
+        .header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        .otp-container {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">Aadhaar KYC Portal</div>
+            <div class="subtitle">Two-Factor Authentication</div>
+        </div>
+        
+        <div class="content">
+            <h2>Your 2FA Verification Code</h2>
+            <p>Hello <strong th:text="${fullName}">User</strong>,</p>
+            <p>You've requested to login to your Aadhaar KYC Portal account. Please use the code below to complete your login:</p>
+            
+            <div class="otp-container">
+                <div class="otp-code" th:text="${otp}">123456</div>
+                <div style="margin-top: 10px; font-size: 14px;">Valid for 5 minutes</div>
+            </div>
+            
+            <div class="security-note">
+                <strong>🔒 Important Security Information:</strong>
+                <p>This code provides an extra layer of security for your account. Never share this code with anyone, including Aadhaar KYC support staff.</p>
+            </div>
+            
+            <p>If you didn't attempt to login, please secure your account immediately.</p>
+        </div>
+        
+        <div class="footer">
+            <p>© 2024 Government of India - Aadhaar KYC Portal</p>
+            <p>Security ID: <span th:text="${securityId}"></span></p>
+        </div>
+    </div>
+</body>
+</html>
